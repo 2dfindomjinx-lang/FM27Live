@@ -12,6 +12,15 @@ public sealed class PlayerWriter(IProcessMemory sessionMemory, OffsetProfile pro
 {
     readonly IProcessMemory memory = VerifiedWriteMemory.ForPlayerOrClubEditor(sessionMemory);
 
+    internal void SetPreferredMoves(PlayerRecord player, ulong current, ulong moves)
+    {
+        if ((moves & ~PreferredMovesAccess.Editable) != 0)
+            throw new ArgumentOutOfRangeException(nameof(moves), "Only bits 0–60 are preferred moves");
+        int offset = profile.PreferredMoves ?? throw new InvalidOperationException("Profile has no preferred moves offset");
+        ulong next = (current & ~PreferredMovesAccess.Editable) | moves;
+        WriteGuarded(player, offset, BitConverter.GetBytes(current), BitConverter.GetBytes(next));
+    }
+
     public void SetAttribute(PlayerRecord player, PlayerAttribute attribute, int display)
     {
         RequireRange(display, 1, 20, attribute.ToString());

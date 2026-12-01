@@ -23,14 +23,6 @@ public sealed class PreferredMovesAccess(IProcessMemory memory, OffsetProfile pr
     }
 
     /// <summary>Writes <paramref name="moves"/> (bits 0–60 only) if RAM still holds <paramref name="current"/>; other bits are kept.</summary>
-    public void Set(PlayerRecord player, ulong current, ulong moves)
-    {
-        if ((moves & ~Editable) != 0) throw new ArgumentOutOfRangeException(nameof(moves), "Only bits 0–60 are preferred moves");
-        int at = profile.PreferredMoves ?? throw new InvalidOperationException("Profile has no preferred moves offset");
-        if (Read(player) != current) throw new StaleObjectException("Preferred moves changed since they were read");
-        var next = BitConverter.GetBytes((current & ~Editable) | moves);
-        ulong address = PersonOwner.Of(player, profile).At(at);
-        if (!memory.TryWrite(address, next) || !memory.Read(address, 8).AsSpan().SequenceEqual(next))
-            throw new MemoryAccessException("Could not write preferred moves");
-    }
+    public void Set(PlayerRecord player, ulong current, ulong moves) =>
+        new PlayerWriter(memory, profile, moduleBase).SetPreferredMoves(player, current, moves);
 }

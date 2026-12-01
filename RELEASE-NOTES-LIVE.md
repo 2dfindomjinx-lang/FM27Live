@@ -1,7 +1,6 @@
-FM27 Live 0.1.15 Windows sürümü.
+FM27 Live 0.1.16 Windows sürümü.
 
-- Toplu düzenle → Kulüp → Lig seç… ile kayıt içindeki A takım ligini seçebilirsin. Lig seçimi ana listedeki filtrelerden bağımsızdır. Aynı adı taşıyan ligler ayrı gösterilir.
-- Mali durum → Tüm borçları sil, seçilen kulüplerin kredi ve borç kayıtlarını topluca temizler. Bakiye, bütçeler, tesisler ve itibar gibi alanlar da aynı kulüp seçimine uygulanabilir. Değişiklikleri incele ekranında etkilenen satırları görüp istediğini çıkarabilirsin.
-- Windows Steam 27.1.1+2511875 için turnuva, ülke ve stadyum listeleri ana projenin güncel profiliyle eşleştirildi. Aynı oyun sürümü için Game Pass profili eklendi. Yeni toplu işlemler otomatik testlerle kontrol edildi. Canlı kariyer doğrulaması yapılmadı.
+- FM 27.1.1’de oyuncunun Tercih edilen hareketler ekranındaki seçimlerin kaydedilememesine yol açan hata giderildi. Aynı düzeltme toplu hareket düzenlemeleri için de geçerlidir.
+- Kaydederken oyuncunun kimliği ve önceki hareketleri kontrol edilir. Steam’de tek oyuncu üzerinde oyun içi veriler yeniden okunarak doğrulandı. Steam ve Game Pass profilleri için otomatik test eklendi.
 
 Güncellemeler → Şimdi kontrol et ile alınabilir.
